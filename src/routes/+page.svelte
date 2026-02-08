@@ -1,9 +1,8 @@
 <script>
   import TaskList from '$lib/components/TaskList.svelte';
+  import AddTask from '$lib/components/AddTask.Svelte';
 </script>
 
 
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
-
+<AddTask/>
 <TaskList/>

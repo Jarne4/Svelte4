@@ -1,29 +1,28 @@
 <script lang="ts">
   import TaskItem from './TaskItem.svelte';
+  import { tasks, completeTask, deleteTask } from '../../stores/TaskStore.js';
 
-  let tasks = [
-    { id: 1, title: 'idk taak', done: false },
-    { id: 2, title: 'Snacken', done: true },
-    { id: 3, title: 'werk maken', done: false }
-  ];
+  // use $tasks directly (Svelte auto-subscription)
+  function markTaskComplete(event) {
+    completeTask(event.detail.id);
+  }
 
-function markTaskComplete(event: CustomEvent) {
-    const id = event.detail.id;
-
-    tasks = tasks.map(t =>
-      t.id === id ? { ...t, done: true } : t
-    );
-}
+  function removeTask(id) {
+    deleteTask(id);
+  }
 </script>
 
 <div>
   <h2 class="text-xl font-bold mb-3">Mijn Taken</h2>
 
-  {#if tasks.filter(t => !t.done).length > 0}
-    {#each tasks.filter(t => !t.done) as task}
-      <TaskItem id={task.id} title={task.title} done={task.done} on:complete={markTaskComplete}/>
+  {#if $tasks.length > 0}
+    {#each $tasks as task}
+      <div class="flex items-center justify-between mb-2">
+        <TaskItem {...task} on:complete={markTaskComplete} />
+        <button class="ml-2 px-2 py-1 bg-red-600 text-white rounded" on:click={() => removeTask(task.id)}>Delete</button>
+      </div>
     {/each}
   {:else}
-    <p>No open tasks</p>
+    <p>No tasks</p>
   {/if}
 </div>

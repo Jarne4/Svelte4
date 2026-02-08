@@ -1,14 +1,19 @@
 <script>
   import { createEventDispatcher } from 'svelte';
-  
-  let { id, title, done = false } = $props();
-  $inspect({ id, title, done });
 
-const dispatch = createEventDispatcher();
+  // declare the props we expect — simple and explicit
+  export let id;
+  export let title;
+  export let done = false;
 
-function markDone() {
+  // simple logging for debugging
+  $: console.log({ id, title, done });
+
+  const dispatch = createEventDispatcher();
+
+  function markDone() {
     dispatch('complete', { id });
-}
+  }
 </script>
 
 <div class="p-3 border rounded mb-2">
